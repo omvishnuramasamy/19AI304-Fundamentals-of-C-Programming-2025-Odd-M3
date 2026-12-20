@@ -4,7 +4,7 @@
 ## 6. Implementation of string manipulation.
 # Ex.No:11
   Formulate a C program to convert a given decimal number into its binary equivalent and display it.
-# Date : 
+# Date : 3/11/2026
 # Aim:
 To formulate a C program to convert a decimal number into its binary equivalent and display it.
 # Algorithm:
@@ -28,8 +28,31 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    int n, rem, binary = 0, place = 1;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &n);
+
+    while(n > 0)
+    {
+        rem = n % 2;
+        binary = binary + rem * place;
+        place = place * 10;
+        n = n / 2;
+    }
+
+    printf("Binary equivalent = %d", binary);
+
+    return 0;
+}
 # Output:
-# Result: 
+
+# Resu<img width="481" height="295" alt="image" src="https://github.com/user-attachments/assets/6a1cecda-6bfb-4757-bf12-42531a4c35c0" />
+lt: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
 
@@ -67,7 +90,71 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    int a[10][10], m, n, i, j, k;
+    int min, pos, flag, found = 0;
+
+    printf("Enter rows and columns: ");
+    scanf("%d %d", &m, &n);
+
+    printf("Enter matrix elements:\n");
+
+    for(i = 0; i < m; i++)
+    {
+        for(j = 0; j < n; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    for(i = 0; i < m; i++)
+    {
+        min = a[i][0];
+        pos = 0;
+
+        // Find minimum element in each row
+        for(j = 1; j < n; j++)
+        {
+            if(a[i][j] < min)
+            {
+                min = a[i][j];
+                pos = j;
+            }
+        }
+
+        flag = 1;
+
+        // Check maximum in the corresponding column
+        for(k = 0; k < m; k++)
+        {
+            if(a[k][pos] > min)
+            {
+                flag = 0;
+                break;
+            }
+        }
+
+        if(flag == 1)
+        {
+            printf("Saddle Point = %d\n", min);
+            printf("Position = Row %d Column %d\n", i + 1, pos + 1);
+            found = 1;
+        }
+    }
+
+    if(found == 0)
+    {
+        printf("No saddle point exists");
+    }
+
+    return 0;
+}
 # Output:
+<img width="385" height="322" alt="image" src="https://github.com/user-attachments/assets/2876bd7e-426a-4a6e-a09a-c1a6dc170b0d" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -76,7 +163,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-3- Module 3 - FoC
 # Ex.No:13
   Formulate a C program to reverse a string entered by the user and display the reversed string.
-# Date : 
+# Date : 3/11/2026
 # Aim:
   To formulate a C program that reads a string from the user, reverses it, and prints the reversed string.
 # Algorithm:
@@ -101,7 +188,33 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100], temp;
+    int i, len;
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    len = strlen(str);
+
+    for(i = 0; i < len / 2; i++)
+    {
+        temp = str[i];
+        str[i] = str[len - i - 1];
+        str[len - i - 1] = temp;
+    }
+
+    printf("Reversed string = %s", str);
+
+    return 0;
+}
 # Output:
+<img width="402" height="275" alt="image" src="https://github.com/user-attachments/assets/bf9046b2-91a9-4c0d-9ec0-856c3659cb96" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -109,7 +222,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-3- Module 3 - FoC
 # Ex.No:14
   Formulate a C program to count the frequency of each character in a given string and display the count of every character.
-# Date : 
+# Date : 3/11/2026
 # Aim:
   To formulate a C program that accepts a string from the user and calculates the frequency of each character in the string.
 # Algorithm:
@@ -135,7 +248,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+
+int main()
+{
+    char str[100];
+    int i, j, count;
+    int visited[100] = {0};
+
+    printf("Enter a string: ");
+    scanf("%s", str);
+
+    for(i = 0; str[i] != '\0'; i++)
+    {
+        if(visited[i] == 1)
+            continue;
+
+        count = 1;
+
+        for(j = i + 1; str[j] != '\0'; j++)
+        {
+            if(str[i] == str[j])
+            {
+                count++;
+                visited[j] = 1;
+            }
+        }
+
+        printf("%c = %d\n", str[i], count);
+    }
+
+    return 0;
+}
 # Output:
+<img width="417" height="247" alt="image" src="https://github.com/user-attachments/assets/c02a7faa-dd62-46b7-a766-0c540b4193d1" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -144,7 +291,7 @@ Thus, the program was implemented and executed successfully, and the required ou
 # IAPR-3- Module 3 - FoC
 # Ex.No:15
   Formulate a C program to remove duplicate words from a given string and display the string with only unique words.
-# Date : 
+# Date : 3/11/2026
 # Aim:
   To formulate a C program to remove duplicate words from a given string and display the string with only unique words.
 # Algorithm:
@@ -169,7 +316,54 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[200], words[50][50];
+    char *token;
+    int i, n = 0, found;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    token = strtok(str, " \n");
+
+    while(token != NULL)
+    {
+        found = 0;
+
+        for(i = 0; i < n; i++)
+        {
+            if(strcmp(words[i], token) == 0)
+            {
+                found = 1;
+                break;
+            }
+        }
+
+        if(found == 0)
+        {
+            strcpy(words[n], token);
+            n++;
+        }
+
+        token = strtok(NULL, " \n");
+    }
+
+    printf("String after removing duplicates:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("%s ", words[i]);
+    }
+
+    return 0;
+}
 # Output:
+<img width="420" height="267" alt="image" src="https://github.com/user-attachments/assets/548c05d9-1e6a-40dc-aa8c-c7c086d374a4" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
